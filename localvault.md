@@ -1,6 +1,6 @@
 # LocalVault browser extension: privacy policy
 
-Last updated: 10 December 2026
+Last updated: 11 December 2026
 
 LocalVault is published by Soflution Ltd (United Kingdom). Contact: contact@soflution.com.
 
@@ -8,8 +8,9 @@ LocalVault is published by Soflution Ltd (United Kingdom). Contact: contact@sofl
 The LocalVault browser extension connects to the LocalVault desktop application installed on your own computer so you can autofill passwords, TOTP two-factor codes, identities, and payment cards, and generate strong passwords directly in your browser.
 
 ## Data it handles
-- Local extension preferences (such as autofill, badge display, and auto-submit toggles) stored locally in `chrome.storage.local`.
+- Local extension preferences (such as autofill, badge display, inactivity lock timeout, and auto-submit toggles) stored locally in `chrome.storage.local`.
 - The current tab domain/origin used strictly to ask your local LocalVault desktop app for matching credentials.
+- Cached website icons read exclusively from your browser's local `/_favicon/` cache (no external network requests) so LocalVault Desktop can display icons offline.
 - Form fields on the active page when you explicitly choose to autofill or save a login.
 
 ## Where it goes
