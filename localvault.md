@@ -1,26 +1,35 @@
 # LocalVault browser extension: privacy policy
 
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 LocalVault is published by Soflution Ltd (United Kingdom). Contact: contact@soflution.com.
 
-## What the extension does
-The LocalVault browser extension connects to the LocalVault desktop application installed on your own computer so you can autofill passwords, TOTP two-factor codes, identities, and payment cards, and generate strong passwords directly in your browser.
+The LocalVault browser extension helps you save, generate and fill credentials using LocalVault Desktop on your computer. It does not require a Soflution account or send your vault contents to Soflution.
 
-## Data it handles
-- Local extension preferences (such as autofill, badge display, inactivity lock timeout, and auto-submit toggles) stored locally in `chrome.storage.local`.
-- The current tab domain/origin used strictly to ask your local LocalVault desktop app for matching credentials.
-- Cached website icons read exclusively from your browser's local `/_favicon/` cache (no external network requests) so LocalVault Desktop can display icons offline.
-- Form fields on the active page when you explicitly choose to autofill or save a login.
+## What the extension processes and why
 
-## Where it goes
-All communication happens exclusively on your own machine between this extension and the LocalVault native messaging host (`com.localvault.host`), encrypted end-to-end with ephemeral X25519 keys. LocalVault has no cloud servers, no user accounts, no telemetry, no analytics, and no advertising. Nothing ever leaves your computer.
+- **Website addresses and browsing history.** The extension checks tab and embedded frame URLs to match accounts to sites, update the toolbar badge and apply site preferences. It reads icons from Chrome's local favicon cache. It remembers recent item identifiers and timestamps by site to show relevant accounts first.
+- **Website content and user activity.** To recognize sign-ins, including multi-step sign-ins, the extension examines page content and form fields and responds to input, button clicks, Enter key presses and form submissions. It can temporarily hold a username, password and page address before you decide whether to save or update a login. It also records the time of extension activity for automatic locking.
+- **Authentication information.** LocalVault handles usernames, passwords, passkey requests, verification codes and recovery codes. It can recognize newly displayed API keys and tokens and offer to save them. When you request a QR code scan, it can capture the visible area of the active tab, including other visible content, and decode the image locally.
+- **Identity and payment information.** LocalVault processes names, email addresses, phone numbers, postal addresses and payment card details to save or fill the corresponding fields.
 
-## Sharing and sale
-Soflution Ltd does not collect, access, store, sell, rent, or share any of your data.
+## Storage and control
 
-## Your control
-You can lock your vault, revoke the browser connection, or uninstall the extension at any time from LocalVault Desktop or `chrome://extensions`.
+The extension communicates with LocalVault Desktop through a local native messaging host. Saved vault items are stored in your encrypted desktop vault. You can manage or delete them in LocalVault Desktop. Any device synchronization or vault sharing you configure in the desktop app is separate from browser storage.
+
+Chrome's local extension storage holds preferences, site exclusions, lock settings, activity timestamps and recent item references. The recent list is limited to five items per site and 200 sites. Temporary data such as pending login details and popup state can stay in memory or Chrome's session storage until cleared or the browser session ends.
+
+You can exclude sites in the extension settings, lock LocalVault or revoke browser access in LocalVault Desktop. Removing the extension from Chrome clears its extension storage, not your desktop vault.
+
+## When data leaves the extension
+
+- When LocalVault fills a form, the website can read the filled values, even before submission. If you enable automatic submission, LocalVault can submit the form for you. Passkey responses go to the requesting site.
+- When you copy an item, its contents go to the system clipboard, where other applications may be able to read them.
+- If you choose to report a filling problem, the extension opens a GitHub issue form. The page's hostname may be included in the URL sent to GitHub when the form opens, even if you never submit it. Submitted issues are public. Never include credentials or personal information in a report.
+
+## Limited use
+
+Soflution does not sell user data or use it for advertising, analytics, credit scoring or lending. The extension uses the data described above only to provide its password management features and related support.
 
 ## Changes
 Any change to this policy will be published at this address with a new date.
